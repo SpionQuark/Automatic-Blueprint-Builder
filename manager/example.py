@@ -1,6 +1,6 @@
 from quart import Quart
 
-from blueprintmanager import BlueprintManager
+from manager.blueprintmanager import BlueprintManager
 
 app = Quart(__name__)
 
