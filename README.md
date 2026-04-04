@@ -1,13 +1,26 @@
 # 1. Blueprint Manager
 
-Importing blueprints can get messy fast if you have to many. 
-Yet blueprints are a great way to build something and having quite a lot of those can happen very fast. So, lets just clean
+Importing blueprints can get messy fast if you have too many. 
+Yet blueprints are a great way to build something and having many of them can happen quickly. So, let's clean
 that up.
 
 So, welcome to the blueprint manager. This script/class allows you to directly let all blueprints within a certain directory to be added. 
 
 ## 1.1 Usage
 Using this is quite easy. 
+```python
+from quart import Quart
+from manager.blueprintmanager import BlueprintManager
+
+app = Quart(__name__)
+
+BlueprintManager(app)
+
+if __name__ == "__main__":
+    app.run()
+```
+
+
 
 ### 1.1.1 Import the class
 We can import the class using:
@@ -26,17 +39,18 @@ bpm = BlueprintManager(app=app, default_dir='blueprints', debugging = True)
 | `default_dir` | Directory where blueprints are stored| `"blueprints"`
 | `debugging` | Enables detailed logging | `False`
 
-Once the instance is created all blueprints inside the directory are automatically registered. No additional 
+Once the instance is created all blueprints inside the directory are automatically registered. No additional configuration or setup required
 
 ### 1.1.3 It did not work?!
 
 If the blueprints are not loaded, it is helpful to understand how the Blueprint Manager works internally.
-C
-Continue with section **1.2**
+
+Continue with section **1.2** for more inforamtion on how it works.
+For error fixing go to section **1.4**
 
 ## 1.2 How it works
 
-The most important thing is always to know how something works. So, here a quick informational text or something like that.
+The most important thing is always to know how something works. So, here is a quick overview.
 
 ### 1.2.1 Creating an instance of BlueprintManager
 1. The blueprint directory is checked
@@ -75,7 +89,7 @@ When debugging is enabled, the manager prints structured log messages with error
 This makes it easier to:
 - detect missing blueprints
 - find import errors
-- local parsing issues
+- locate parsing issues
 - understand failures
 - report bugs
 
@@ -87,12 +101,12 @@ This makes it easier to:
 | **[AB01]** | Somehow creating a new directory failed. | &#10004;
 | **[AC02]** | Tried to fetch all blueprints as a list. An error occured | &#10004;
 | **[AD03]** | The given `app`-value is not an instance of the class Quart | &#10004;
-| **[AE04]** | There where no blueprints in the folder |
+| **[AE04]** | There were no blueprints in the folder |
 | **[AF05]** | There has been an error importing one blueprint | &#10004;
 | **[AH07]** | An unknown error occured whilst trying to apply the blueprints | &#10004;
 | **[AI08]** | Somehow we extracted an instance that is not a blueprint, failsave prevented issues|
 | **[AJ09]** | An error occured whilst trying to parse a certain file | &#10004;
-| **[AK10]** | Registering one blueprint was succesful |
+| **[AK10]** | Registering one blueprint was successful |
 
 ### Reporting errors
 If an error occurs:
@@ -103,7 +117,7 @@ If an error occurs:
 
 This helps identify and fix problems quickly.
 
-### 1.4 Fixing some errors yourself
+### 1.4 Troubleshootin common issues
 
 So, it is important to look at your folder structure. For the setup to work it should look like this:
 
@@ -122,18 +136,17 @@ project/
 
 The **name** of your blueprint-files is **not really important**. There are some rules to follow though:
 
-1. **Do not use space**: The name `blueprint super good.py` is not allowed and will result in import issues.
+1. **Do not use spaces**: The name `blueprint super good.py` is not allowed and will result in import issues.
 2. **Do not use '-'**: If the name is `blueprint-super-good.py` it will too result in import issues.
-3. **Do not use special signs**: Why ever you should feel the urge to name the file `blueprint?super#good.py` it will too result in import issues. 
+3. **Do not use special characters**: Why ever you should feel the urge to name the file `blueprint?super#good.py` it will too result in import issues. 
 
-#### Recomended naming:
+#### Recommended naming:
 
-A good way to name blueprints files so you always know what it is, would be:
+A recommended naming convention is:
 ```python
 bp_[role].py
 ```
-
-`role` just says what it does. Examples would be:
+where `role` describes the functionality of the blueprint.
 
 ```python
 blueprints/
