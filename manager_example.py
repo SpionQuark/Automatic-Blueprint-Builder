@@ -1,12 +1,13 @@
 from quart import Quart
-
 from manager.blueprintmanager import BlueprintManager
 
 app = Quart(__name__)
 
-bpm = BlueprintManager(debugging=True)
+BlueprintManager(app)
 
-bpm.activate_blueprints(app)
+@app.route("/")
+async def home():
+    return "Hello World"
 
 if __name__ == "__main__":
-    app.run("localhost", 65535)
+    app.run()

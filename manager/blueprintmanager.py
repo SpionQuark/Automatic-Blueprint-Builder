@@ -31,7 +31,7 @@ class BlueprintManager:
             Enables verbose logging when set to True.
     """
 
-    def __init__(self, default_dir: str = "blueprints", debugging: bool = False):
+    def __init__(self, app: Quart, default_dir: str = "blueprints", debugging: bool = False):
         """
         Initialize the BlueprintManager.
 
@@ -48,6 +48,8 @@ class BlueprintManager:
 
         self.default_dir = default_dir
         self._makedir(default_dir)
+        self._activate_blueprints(app)
+
 
     def _makedir(self, name: str = "blueprints") -> bool:
         """
@@ -153,7 +155,7 @@ class BlueprintManager:
             logging.error(f"[AJ09] Error parsing {file_path}: {e}")
             return []
 
-    def activate_blueprints(self, app: Quart) -> bool:
+    def _activate_blueprints(self, app: Quart) -> bool:
         """
         Register all discovered blueprints to a Quart app.
 
@@ -176,7 +178,7 @@ class BlueprintManager:
         try:
             if not isinstance(app, Quart):
                 logging.error("[AD03] I am sorry, but the given app is not an instance of the class Quart.")
-                raise TypeError("[AE04] app is not an object of the class Quart!")
+                raise TypeError("[AD03] app is not an object of the class Quart!")
             
             _bps = self._fetch_blueprints()
             if _bps:
@@ -186,10 +188,10 @@ class BlueprintManager:
                         logging.info(f"[AK10] Successfully registered blueprint: {_bp.name}")
                     except Exception as e:
                         logging.error(f"[AF05] Failed loading a certain blueprint: {_bp.name if hasattr(_bp, 'name') else 'unknown'}")
-                        raise ValueError(f"[AG06] Importing blueprint {_bp.name if hasattr(_bp, 'name') else 'unknown'} failed!") from e
+                        raise ValueError(f"[AF05] Importing blueprint {_bp.name if hasattr(_bp, 'name') else 'unknown'} failed!") from e
                 return True
             else:
-                raise IndexError("No blueprints within folder found!")
+                raise IndexError("[AE04] No blueprints within folder found!")
                 
         except Exception as e:
             logging.error(f"[AH07] A random error occurred somehow: {e}")
